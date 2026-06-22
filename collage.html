@@ -102,93 +102,32 @@
     <!-- Main Workspace -->
     <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-8 flex flex-col lg:flex-row items-stretch justify-center gap-8">
         
-        <!-- Left Panel: Settings, Uploaders & Sliders -->
+        <!-- Left Panel: Settings, Uploaders -->
         <div class="w-full lg:w-1/3 space-y-6 flex flex-col">
             <div class="bg-white p-6 rounded-3xl border border-cream-200 premium-shadow space-y-5 flex-grow overflow-y-auto max-h-[80vh]">
                 
                 <div>
-                    <span class="text-[10px] font-bold text-gold tracking-widest uppercase block mb-1">Шаг 1: Быстрые пресеты</span>
-                    <h2 class="font-serif text-2xl text-olive-dark">Умные шаблоны</h2>
-                </div>
-
-                <!-- Instant Presets Buttons -->
-                <div class="grid grid-cols-1 gap-2 bg-cream-50 p-3 rounded-2xl border border-cream-100">
-                    <button onclick="applyPreset('before-after')" class="w-full bg-white hover:bg-cream-100 text-olive-dark text-[11px] font-bold py-2.5 px-3 rounded-xl border border-cream-200/50 shadow-sm transition-all text-left flex items-center justify-between">
-                        <span>🌓 Сравнение ДО / ПОСЛЕ</span>
-                        <span class="text-[9px] text-gold uppercase font-bold tracking-wider">Выбрать</span>
-                    </button>
-                    <button onclick="applyPreset('angles-before')" class="w-full bg-white hover:bg-cream-100 text-olive-dark text-[11px] font-bold py-2.5 px-3 rounded-xl border border-cream-200/50 shadow-sm transition-all text-left flex items-center justify-between">
-                        <span>📸 Точка А: Анфас / Профиль ДО</span>
-                        <span class="text-[9px] text-gold uppercase font-bold tracking-wider">Выбрать</span>
-                    </button>
-                    <button onclick="applyPreset('angles-after')" class="w-full bg-white hover:bg-cream-100 text-olive-dark text-[11px] font-bold py-2.5 px-3 rounded-xl border border-cream-200/50 shadow-sm transition-all text-left flex items-center justify-between">
-                        <span>✨ Точка Б: Анфас / Профиль ПОСЛЕ</span>
-                        <span class="text-[9px] text-gold uppercase font-bold tracking-wider">Выбрать</span>
-                    </button>
+                    <span class="text-[10px] font-bold text-gold tracking-widest uppercase block mb-1">Шаг 1: Загрузка фото</span>
+                    <h2 class="font-serif text-2xl text-olive-dark">Настройка макета</h2>
                 </div>
 
                 <!-- ==================== PANEL FOR 2 GRID MODE ==================== -->
-                <div id="panel-2grid" class="space-y-4 pt-2">
-                    <span class="text-[10px] font-bold text-gold tracking-widest uppercase block">Загрузка фото</span>
+                <div id="panel-2grid" class="space-y-4">
                     <!-- Uploaders -->
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold text-olive/70 uppercase tracking-wider mb-2" id="upload-lbl-left">Фото ДО</label>
+                            <label class="block text-[10px] font-bold text-olive/70 uppercase tracking-wider mb-2" id="upload-lbl-left">Фото слева</label>
                             <label class="flex flex-col items-center justify-center border-2 border-dashed border-cream-200 hover:border-gold rounded-2xl p-4 bg-cream-50 cursor-pointer transition-all h-24 text-center">
                                 <span class="text-xs text-olive font-medium">Выбрать</span>
                                 <input type="file" onchange="handleImage(this, 'before')" class="hidden" accept="image/*">
                             </label>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-olive/70 uppercase tracking-wider mb-2" id="upload-lbl-right">Фото ПОСЛЕ</label>
+                            <label class="block text-[10px] font-bold text-olive/70 uppercase tracking-wider mb-2" id="upload-lbl-right">Фото справа</label>
                             <label class="flex flex-col items-center justify-center border-2 border-dashed border-cream-200 hover:border-gold rounded-2xl p-4 bg-cream-50 cursor-pointer transition-all h-24 text-center">
                                 <span class="text-xs text-olive font-medium">Выбрать</span>
                                 <input type="file" onchange="handleImage(this, 'after')" class="hidden" accept="image/*">
                             </label>
-                        </div>
-                    </div>
-
-                    <!-- BEFORE Image Adjustments -->
-                    <div class="border-t border-cream-100 pt-3 space-y-3">
-                        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block" id="adjust-lbl-left">Выравнивание ЛЕВОГО фото (ДО)</span>
-                        <div>
-                            <div class="flex justify-between text-[10px] font-semibold text-olive/80 mb-1">
-                                <span>Масштаб</span>
-                                <span id="label-scale-before">100%</span>
-                            </div>
-                            <input type="range" id="scale-before" min="50" max="300" value="100" oninput="adjustImage('before')" class="w-full accent-gold">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг X</span>
-                                <input type="range" id="panX-before" min="-300" max="300" value="0" oninput="adjustImage('before')" class="w-full accent-gold">
-                            </div>
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг Y</span>
-                                <input type="range" id="panY-before" min="-300" max="300" value="0" oninput="adjustImage('before')" class="w-full accent-gold">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AFTER Image Adjustments -->
-                    <div class="border-t border-cream-100 pt-3 space-y-3">
-                        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block" id="adjust-lbl-right">Выравнивание ПРАВОГО фото (ПОСЛЕ)</span>
-                        <div>
-                            <div class="flex justify-between text-[10px] font-semibold text-olive/80 mb-1">
-                                <span>Масштаб</span>
-                                <span id="label-scale-after">100%</span>
-                            </div>
-                            <input type="range" id="scale-after" min="50" max="300" value="100" oninput="adjustImage('after')" class="w-full accent-gold">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг X</span>
-                                <input type="range" id="panX-after" min="-300" max="300" value="0" oninput="adjustImage('after')" class="w-full accent-gold">
-                            </div>
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг Y</span>
-                                <input type="range" id="panY-after" min="-300" max="300" value="0" oninput="adjustImage('after')" class="w-full accent-gold">
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -233,37 +172,6 @@
                                     <span class="text-[10px] text-olive font-medium">Выбрать</span>
                                     <input type="file" onchange="handleImage(this, 'after-profil')" class="hidden" accept="image/*">
                                 </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Image Adjustments for 4-grid -->
-                    <div class="border-t border-cream-100 pt-3">
-                        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Настройка положения</span>
-                        <select id="select-active-adjuster" onchange="switchActiveAdjuster()" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs text-olive focus:outline-none focus:border-gold">
-                            <option value="before-anfas">Анфас ДО</option>
-                            <option value="after-anfas">Анфас ПОСЛЕ</option>
-                            <option value="before-profil">Профиль ДО</option>
-                            <option value="after-profil">Профиль ПОСЛЕ</option>
-                        </select>
-                    </div>
-
-                    <div class="bg-cream-50/50 p-3 rounded-2xl border border-cream-100 space-y-3">
-                        <div>
-                            <div class="flex justify-between text-[10px] font-semibold text-olive/80 mb-1">
-                                <span>Масштаб</span>
-                                <span id="label-scale-pro">100%</span>
-                            </div>
-                            <input type="range" id="scale-pro" min="50" max="300" value="100" oninput="adjustProImage()" class="w-full accent-gold">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг X</span>
-                                <input type="range" id="panX-pro" min="-300" max="300" value="0" oninput="adjustProImage()" class="w-full accent-gold">
-                            </div>
-                            <div>
-                                <span class="text-[9px] font-bold text-olive/60 uppercase block mb-1">Сдвиг Y</span>
-                                <input type="range" id="panY-pro" min="-300" max="300" value="0" oninput="adjustProImage()" class="w-full accent-gold">
                             </div>
                         </div>
                     </div>
@@ -369,12 +277,12 @@
                         <g clip-path="url(#clip-before)">
                             <rect id="ph-before" x="70" y="480" width="450" height="800" fill="#EADCC9" opacity="0.4"/>
                             <text id="ph-text-before" x="295" y="880" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ДО</text>
-                            <image id="img-before" x="70" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
+                            <image id="img-before" x="70" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice"/>
                         </g>
                         <g clip-path="url(#clip-after)">
                             <rect id="ph-after" x="560" y="480" width="450" height="800" fill="#EADCC9" opacity="0.4"/>
                             <text id="ph-text-after" x="785" y="880" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ПОСЛЕ</text>
-                            <image id="img-after" x="560" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
+                            <image id="img-after" x="560" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice"/>
                         </g>
 
                         <!-- Dynamic Labels "ДО" / "ПОСЛЕ" -->
@@ -412,23 +320,23 @@
                         <g clip-path="url(#clip-after-profil)">
                             <rect id="ph-after-profil" x="560" y="1160" width="360" height="640" fill="#EADCC9" opacity="0.4"/>
                             <text id="ph-text-after-profil" x="740" y="1480" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Профиль ПОСЛЕ</text>
-                            <image id="img-after-profil" x="560" y="810" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
+                            <image id="img-after-profil" x="560" y="1160" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
                         </g>
 
                         <!-- Labels for 4 Grid (Sync via JS) -->
                         <g id="lbl-4g-b-anfas" transform="translate(160, 480)">
-                            <path d="M 0 0 L 150 0 L 150 25 Q 150 35 135 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
-                            <text id="svg-grid4-lbl-anfas-before" x="75" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • АНФАС</text>
+                            <path d="M 0 0 L 170 0 L 170 25 Q 170 35 155 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
+                            <text id="svg-grid4-lbl-anfas-before" x="85" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • АНФАС</text>
                         </g>
                         <g id="lbl-4g-anfas-after" transform="translate(560, 480)">
                             <path d="M 0 0 L 190 0 L 190 25 Q 190 35 175 35 L 0 35 Z" fill="#C5A880" opacity="0.9"/>
                             <text id="svg-grid4-lbl-anfas-after" x="95" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ПОСЛЕ • АНФАС</text>
                         </g>
-                        <g id="lbl-4g-profil-before" transform="translate(80, 810)">
+                        <g id="lbl-4g-profil-before" transform="translate(160, 1160)">
                             <path d="M 0 0 L 190 0 L 190 25 Q 190 35 175 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
                             <text id="svg-grid4-lbl-profil-before" x="95" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • ПРОФИЛЬ</text>
                         </g>
-                        <g id="lbl-4-after" transform="translate(560, 810)">
+                        <g id="lbl-4-after" transform="translate(560, 1160)">
                             <path d="M 0 0 L 210 0 L 210 25 Q 210 35 195 35 L 0 35 Z" fill="#C5A880" opacity="0.9"/>
                             <text id="svg-grid4-lbl-profil-after" x="105" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ПОСЛЕ • ПРОФИЛЬ</text>
                         </g>
@@ -453,59 +361,6 @@
         let currentFormat = '9-16';
         let currentCollageMode = '2grid'; // '2grid' or '4grid'
         
-        // Active images transforms states
-        let transforms = {
-            'before': { scale: 1, x: 0, y: 0 },
-            'after': { scale: 1, x: 0, y: 0 },
-            'before-anfas': { scale: 1, x: 0, y: 0 },
-            'after-anfas': { scale: 1, x: 0, y: 0 },
-            'before-profil': { scale: 1, x: 0, y: 0 },
-            'after-profil': { scale: 1, x: 0, y: 0 }
-        };
-
-        // Instant Presets Engine
-        function applyPreset(presetType) {
-            const leftInput = document.getElementById('input-label-left');
-            const rightInput = document.getElementById('input-label-right');
-            const nameInput = document.getElementById('input-name');
-
-            // Force 2-Grid Mode
-            setCollageMode('2grid');
-
-            if (presetType === 'before-after') {
-                leftInput.value = "ДО";
-                rightInput.value = "ПОСЛЕ";
-                nameInput.value = "Результат: Кристина";
-                
-                document.getElementById('upload-lbl-left').innerText = "Фото ДО";
-                document.getElementById('upload-lbl-right').innerText = "Фото ПОСЛЕ";
-                document.getElementById('adjust-lbl-left').innerText = "Выравнивание ЛЕВОГО фото (ДО)";
-                document.getElementById('adjust-lbl-right').innerText = "Выравнивание ПРАВОГО фото (ПОСЛЕ)";
-            } else if (presetType === 'angles-before') {
-                leftInput.value = "АНФАС";
-                rightInput.value = "ПРОФИЛЬ";
-                nameInput.value = "Точка А: Кристина";
-
-                document.getElementById('upload-lbl-left').innerText = "Анфас ДО";
-                document.getElementById('upload-lbl-right').innerText = "Профиль ДО";
-                document.getElementById('adjust-lbl-left').innerText = "Выравнивание ЛЕВОГО фото (АНФАС)";
-                document.getElementById('adjust-lbl-right').innerText = "Выравнивание ПРАВОГО фото (ПРОФИЛЬ)";
-            } else if (presetType === 'angles-after') {
-                leftInput.value = "АНФАС";
-                rightInput.value = "ПРОФИЛЬ";
-                nameInput.value = "Точка Б: Кристина";
-
-                document.getElementById('upload-lbl-left').innerText = "Анфас ПОСЛЕ";
-                document.getElementById('upload-lbl-right').innerText = "Профиль ПОСЛЕ";
-                document.getElementById('adjust-lbl-left').innerText = "Выравнивание ЛЕВОГО фото (АНФАС)";
-                document.getElementById('adjust-lbl-right').innerText = "Выравнивание ПРАВОГО фото (ПРОФИЛЬ)";
-            }
-
-            // Sync
-            updateLabels();
-            updateTexts();
-        }
-
         // Switch collage layout type
         function setCollageMode(mode) {
             currentCollageMode = mode;
@@ -533,8 +388,6 @@
 
                 btn4.className = "px-4 py-2 rounded-full bg-white text-olive-dark shadow-sm transition-all";
                 btn2.className = "px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all";
-                
-                switchActiveAdjuster();
             }
 
             setFormat(currentFormat);
@@ -552,107 +405,9 @@
                     const phText = document.getElementById('ph-text-' + target);
                     if (ph) ph.style.display = 'none';
                     if (phText) phText.style.display = 'none';
-                    
-                    resetTransformations(target);
                 };
                 reader.readAsDataURL(input.files[0]);
             }
-        }
-
-        function resetTransformations(target) {
-            transforms[target] = { scale: 1, x: 0, y: 0 };
-            
-            if (currentCollageMode === '2grid') {
-                document.getElementById('scale-' + target).value = 100;
-                document.getElementById('panX-' + target).value = 0;
-                document.getElementById('panY-' + target).value = 0;
-                adjustImage(target);
-            } else {
-                const activeSelector = document.getElementById('select-active-adjuster').value;
-                if (activeSelector === target) {
-                    document.getElementById('scale-pro').value = 100;
-                    document.getElementById('panX-pro').value = 0;
-                    document.getElementById('panY-pro').value = 0;
-                    adjustProImage();
-                } else {
-                    applyTransform(target);
-                }
-            }
-        }
-
-        // Exact Coordinates and Center Pivot Points based on Canvas & ratios
-        function getCenterCoords(target) {
-            if (currentFormat === '9-16') {
-                switch(target) {
-                    case 'before': return { cx: 295, cy: 880 };
-                    case 'after': return { cx: 785, cy: 880 };
-                    case 'before-anfas': return { cx: 340, cy: 800 };
-                    case 'after-anfas': return { cx: 740, cy: 800 };
-                    case 'before-profil': return { cx: 340, cy: 1480 };
-                    case 'after-profil': return { cx: 740, cy: 1480 };
-                }
-            } else {
-                switch(target) {
-                    case 'before': return { cx: 306, cy: 810 };
-                    case 'after': return { cx: 774, cy: 810 };
-                    case 'before-anfas': return { cx: 400, cy: 605 };
-                    case 'after-anfas': return { cx: 680, cy: 605 };
-                    case 'before-profil': return { cx: 400, cy: 1065 };
-                    case 'after-profil': return { cx: 680, cy: 1065 };
-                }
-            }
-            return { cx: 540, cy: 960 };
-        }
-
-        function applyTransform(target) {
-            const imgElement = document.getElementById('img-' + target);
-            if (!imgElement) return;
-
-            const center = getCenterCoords(target);
-            imgElement.setAttribute('transform', 
-                `translate(${transforms[target].x}, ${transforms[target].y}) translate(${center.cx}, ${center.cy}) scale(${transforms[target].scale}) translate(${-center.cx}, ${-center.cy})`
-            );
-        }
-
-        // Adjust for 2-grid mode
-        function adjustImage(target) {
-            const scaleInput = document.getElementById('scale-' + target).value;
-            const panXInput = document.getElementById('panX-' + target).value;
-            const panYInput = document.getElementById('panY-' + target).value;
-
-            transforms[target].scale = parseFloat(scaleInput) / 100;
-            transforms[target].x = parseFloat(panXInput);
-            transforms[target].y = parseFloat(panYInput);
-
-            document.getElementById('label-scale-' + target).innerText = scaleInput + '%';
-            applyTransform(target);
-        }
-
-        // Switch active target in 4-grid selector
-        function switchActiveAdjuster() {
-            const target = document.getElementById('select-active-adjuster').value;
-            
-            document.getElementById('scale-pro').value = transforms[target].scale * 100;
-            document.getElementById('panX-pro').value = transforms[target].x;
-            document.getElementById('panY-pro').value = transforms[target].y;
-
-            document.getElementById('label-scale-pro').innerText = Math.round(transforms[target].scale * 100) + '%';
-        }
-
-        // Adjust for 4-grid mode
-        function adjustProImage() {
-            const target = document.getElementById('select-active-adjuster').value;
-            
-            const scaleInput = document.getElementById('scale-pro').value;
-            const panXInput = document.getElementById('panX-pro').value;
-            const panYInput = document.getElementById('panY-pro').value;
-
-            transforms[target].scale = parseFloat(scaleInput) / 100;
-            transforms[target].x = parseFloat(panXInput);
-            transforms[target].y = parseFloat(panYInput);
-
-            document.getElementById('label-scale-pro').innerText = scaleInput + '%';
-            applyTransform(target);
         }
 
         // Updating Dynamic Labels on Canvas
@@ -853,8 +608,6 @@
                 btn916.className = "px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all";
             }
 
-            // Sync and apply transformations
-            Object.keys(transforms).forEach(target => applyTransform(target));
             updateLabels();
         }
 
@@ -868,7 +621,7 @@
             const height = currentFormat === '9-16' ? 1920 : 1350;
 
             const canvas = document.createElement('canvas');
-            const scale = 2.0; // High-res export
+            const scale = 2.0;
             canvas.width = width * scale;
             canvas.height = height * scale;
             const ctx = canvas.getContext('2d');
@@ -891,7 +644,7 @@
                     downloadLink.click();
                     document.body.removeChild(downloadLink);
                 } catch (err) {
-                    console.error("Export failure, opening image in a new tab:", err);
+                    console.error("Export error, opening in new tab", err);
                     const pngDataUrl = canvas.toDataURL('image/png');
                     window.open(pngDataUrl, '_blank');
                 }
@@ -910,12 +663,3 @@
     </script>
 </body>
 </html>
-
-
-### 💫 Как теперь работает обновленный конструктор:
-1. **Строгая пропорция 9:16:** В независимости от того, какой формат вы экспортируете (Stories или пост), ваши маски для кадрирования обрезают и выравнивают загруженные фотографии по чистейшей пропорции **9:16**.
-2. **Имя и Данные Наверху:** Имя ученицы («Результат: Кристина»), возраст, срок прохождения курса и три ключевых бьюти-результата теперь элегантно размещены в верхней части постера. Это делает постер идеальным решением для Stories — данные сразу считываются зрителем, а под ними виден WOW-эффект.
-
-Все изменения успешно применились и сохранены на панели справа в файле `results_collage_generator.html`. 
-
-Какую следующую деталь или страницу мы доработаем?
