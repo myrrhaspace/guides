@@ -73,10 +73,10 @@
                 <!-- Layout switch -->
                 <div class="bg-cream-100 p-1 rounded-full flex gap-1 text-xs font-semibold">
                     <button id="btn-mode-2" onclick="setCollageMode('2grid')" class="px-4 py-2 rounded-full bg-white text-olive-dark shadow-sm transition-all">
-                        2 ФОТО (Ракурсы / Сравнение)
+                        2 ФОТО (9:16)
                     </button>
                     <button id="btn-mode-4" onclick="setCollageMode('4grid')" class="px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all">
-                        4 ФОТО (Анфас + Профиль)
+                        4 ФОТО (9:16)
                     </button>
                 </div>
 
@@ -85,7 +85,7 @@
                         Stories (9:16)
                     </button>
                     <button id="btn-4-5" onclick="setFormat('4-5')" class="px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all">
-                        Пост / Tilda (4:5)
+                        Пост (4:5)
                     </button>
                 </div>
 
@@ -314,30 +314,30 @@
         <div class="w-full lg:w-2/3 flex justify-center items-center">
             <div id="preview-frame" class="canvas-container w-full max-w-[340px] aspect-[9/16] bg-white rounded-3xl overflow-hidden premium-shadow border border-cream-200 relative">
                 
-                <!-- SVG Poster -->
+                <!-- SVG Poster (Vector based) -->
                 <svg id="svg-collage" viewBox="0 0 1080 1920" class="w-full h-full bg-[#FAF6F0]" xmlns="http://www.w3.org/2000/svg">
                     
                     <defs>
-                        <!-- 2-Grid clips -->
+                        <!-- 2-Grid clips (Strictly 9:16) -->
                         <clipPath id="clip-before">
-                            <rect id="rect-clip-before" x="80" y="260" width="450" height="1100" rx="20"/>
+                            <rect id="rect-clip-before" x="70" y="480" width="450" height="800" rx="24"/>
                         </clipPath>
                         <clipPath id="clip-after">
-                            <rect id="rect-clip-after" x="550" y="260" width="450" height="1100" rx="20"/>
+                            <rect id="rect-clip-after" x="560" y="480" width="450" height="800" rx="24"/>
                         </clipPath>
                         
-                        <!-- 4-Grid clips -->
+                        <!-- 4-Grid clips (Strictly 9:16) -->
                         <clipPath id="clip-before-anfas">
-                            <rect id="rect-clip-before-anfas" x="80" y="260" width="440" height="520" rx="20"/>
+                            <rect id="rect-clip-before-anfas" x="160" y="480" width="360" height="640" rx="20"/>
                         </clipPath>
                         <clipPath id="clip-after-anfas">
-                            <rect id="rect-clip-after-anfas" x="560" y="260" width="440" height="520" rx="20"/>
+                            <rect id="rect-clip-after-anfas" x="560" y="480" width="360" height="640" rx="20"/>
                         </clipPath>
                         <clipPath id="clip-before-profil">
-                            <rect id="rect-clip-before-profil" x="80" y="810" width="440" height="520" rx="20"/>
+                            <rect id="rect-clip-before-profil" x="160" y="1160" width="360" height="640" rx="20"/>
                         </clipPath>
                         <clipPath id="clip-after-profil">
-                            <rect id="rect-clip-after-profil" x="560" y="810" width="440" height="520" rx="20"/>
+                            <rect id="rect-clip-after-profil" x="560" y="1160" width="360" height="640" rx="20"/>
                         </clipPath>
                     </defs>
 
@@ -346,29 +346,43 @@
                     <rect id="inner-border" x="52" y="52" width="976" height="1816" fill="none" stroke="#2C3528" stroke-width="0.5" stroke-opacity="0.3"/>
 
                     <!-- Header -->
-                    <text x="540" y="140" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="44" fill="#2C3528" letter-spacing="12" text-anchor="middle">P R O   S K I N</text>
-                    <text id="header-subtitle" x="540" y="185" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11" fill="#C5A880" letter-spacing="4" text-anchor="middle">АНАТОМИЧЕСКАЯ ТРАНСФОРМАЦИЯ</text>
-                    <line id="header-line" x1="455" y1="205" x2="625" y2="205" stroke="#C5A880" stroke-width="1.2"/>
+                    <text x="540" y="125" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="44" fill="#2C3528" letter-spacing="12" text-anchor="middle">P R O   S K I N</text>
+                    <text id="header-subtitle" x="540" y="165" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11" fill="#C5A880" letter-spacing="4" text-anchor="middle">АНАТОМИЧЕСКАЯ ТРАНСФОРМАЦИЯ</text>
+                    <line id="header-line" x1="455" y1="185" x2="625" y2="185" stroke="#C5A880" stroke-width="1.2"/>
+
+                    <!-- ==================== TOP STUDENT CARD BLOCK ==================== -->
+                    <g id="text-card-group" transform="translate(540, 210)" text-anchor="middle">
+                        <text id="svg-name-title" x="0" y="25" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="44" fill="#2C3528" letter-spacing="1">Результат: Кристина</text>
+                        <text id="svg-age-subtitle" x="0" y="65" font-family="'Montserrat', sans-serif" font-weight="600" font-size="13" fill="#C5A880" letter-spacing="3">24 ГОДА, 14 ДНЕЙ ПРАКТИКИ</text>
+                        <line x1="-120" y1="85" x2="120" y2="85" stroke="#EADCC9" stroke-width="1"/>
+
+                        <!-- Custom Results Bullet Points -->
+                        <g transform="translate(0, 125)" font-family="'Montserrat', sans-serif" font-weight="400" font-size="15" fill="#6E7A68" letter-spacing="1">
+                            <text id="svg-res1" x="0" y="0">• Четкий овал и углы челюсти</text>
+                            <text id="svg-res2" x="0" y="28">• Естественный лифтинг скул</text>
+                            <text id="svg-res3" x="0" y="56">• Свежий взгляд без отеков</text>
+                        </g>
+                    </g>
 
                     <!-- ==================== GROUP 1: TWO-GRID LAYOUT ==================== -->
                     <g id="group-2grid" display="inline">
                         <g clip-path="url(#clip-before)">
-                            <rect id="ph-before" x="80" y="260" width="450" height="1100" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-before" x="305" y="810" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ДО</text>
-                            <image id="img-before" x="80" y="260" width="450" height="1100" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
+                            <rect id="ph-before" x="70" y="480" width="450" height="800" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-before" x="295" y="880" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ДО</text>
+                            <image id="img-before" x="70" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
                         </g>
                         <g clip-path="url(#clip-after)">
-                            <rect id="ph-after" x="550" y="260" width="450" height="1100" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-after" x="775" y="810" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ПОСЛЕ</text>
-                            <image id="img-after" x="550" y="260" width="450" height="1100" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
+                            <rect id="ph-after" x="560" y="480" width="450" height="800" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-after" x="785" y="880" font-family="'Montserrat', sans-serif" font-size="20" fill="#2C3528" font-weight="500" text-anchor="middle">Загрузить ПОСЛЕ</text>
+                            <image id="img-after" x="560" y="480" width="450" height="800" preserveAspectRatio="xMidYMid slice" transform="translate(0, 0) scale(1)"/>
                         </g>
 
                         <!-- Dynamic Labels "ДО" / "ПОСЛЕ" -->
-                        <g id="lbl-before" transform="translate(80, 260)">
+                        <g id="lbl-before" transform="translate(70, 480)">
                             <path d="M 0 0 L 120 0 L 120 30 Q 120 45 105 45 L 0 45 Z" fill="#6E7A68" opacity="0.9"/>
                             <text id="svg-lbl-left-text" x="60" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="14" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">ДО</text>
                         </g>
-                        <g id="lbl-after" transform="translate(550, 260)">
+                        <g id="lbl-after" transform="translate(560, 480)">
                             <path d="M 0 0 L 120 0 L 120 30 Q 120 45 105 45 L 0 45 Z" fill="#C5A880" opacity="0.9"/>
                             <text id="svg-lbl-right-text" x="60" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="14" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">ПОСЛЕ</text>
                         </g>
@@ -378,64 +392,50 @@
                     <g id="group-4grid" display="none">
                         <!-- 1. Before Anfas -->
                         <g clip-path="url(#clip-before-anfas)">
-                            <rect id="ph-before-anfas" x="80" y="260" width="440" height="520" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-before-anfas" x="300" y="520" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Анфас ДО</text>
-                            <image id="img-before-anfas" x="80" y="260" width="440" height="520" preserveAspectRatio="xMidYMid slice"/>
+                            <rect id="ph-before-anfas" x="160" y="480" width="360" height="640" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-before-anfas" x="340" y="800" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Анфас ДО</text>
+                            <image id="img-before-anfas" x="160" y="480" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
                         </g>
                         <!-- 2. After Anfas -->
                         <g clip-path="url(#clip-after-anfas)">
-                            <rect id="ph-after-anfas" x="560" y="260" width="440" height="520" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-after-anfas" x="780" y="520" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Анфас ПОСЛЕ</text>
-                            <image id="img-after-anfas" x="560" y="260" width="440" height="520" preserveAspectRatio="xMidYMid slice"/>
+                            <rect id="ph-after-anfas" x="560" y="480" width="360" height="640" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-after-anfas" x="740" y="800" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Анфас ПОСЛЕ</text>
+                            <image id="img-after-anfas" x="560" y="480" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
                         </g>
                         <!-- 3. Before Profil -->
                         <g clip-path="url(#clip-before-profil)">
-                            <rect id="ph-before-profil" x="80" y="810" width="440" height="520" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-before-profil" x="300" y="1080" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Профиль ДО</text>
-                            <image id="img-before-profil" x="80" y="810" width="440" height="520" preserveAspectRatio="xMidYMid slice"/>
+                            <rect id="ph-before-profil" x="160" y="1160" width="360" height="640" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-before-profil" x="340" y="1480" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Профиль ДО</text>
+                            <image id="img-before-profil" x="160" y="1160" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
                         </g>
                         <!-- 4. After Profil -->
                         <g clip-path="url(#clip-after-profil)">
-                            <rect id="ph-after-profil" x="560" y="810" width="440" height="520" fill="#EADCC9" opacity="0.4"/>
-                            <text id="ph-text-after-profil" x="780" y="1080" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Профиль ПОСЛЕ</text>
-                            <image id="img-after-profil" x="560" y="810" width="440" height="520" preserveAspectRatio="xMidYMid slice"/>
+                            <rect id="ph-after-profil" x="560" y="1160" width="360" height="640" fill="#EADCC9" opacity="0.4"/>
+                            <text id="ph-text-after-profil" x="740" y="1480" font-family="'Montserrat', sans-serif" font-size="16" fill="#2C3528" font-weight="500" text-anchor="middle">Профиль ПОСЛЕ</text>
+                            <image id="img-after-profil" x="560" y="810" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>
                         </g>
 
                         <!-- Labels for 4 Grid (Sync via JS) -->
-                        <g transform="translate(80, 260)">
-                            <path d="M 0 0 L 170 0 L 170 25 Q 170 35 155 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
-                            <text id="svg-grid4-lbl-anfas-before" x="85" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • АНФАС</text>
+                        <g id="lbl-4g-b-anfas" transform="translate(160, 480)">
+                            <path d="M 0 0 L 150 0 L 150 25 Q 150 35 135 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
+                            <text id="svg-grid4-lbl-anfas-before" x="75" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • АНФАС</text>
                         </g>
-                        <g transform="translate(560, 260)">
+                        <g id="lbl-4g-anfas-after" transform="translate(560, 480)">
                             <path d="M 0 0 L 190 0 L 190 25 Q 190 35 175 35 L 0 35 Z" fill="#C5A880" opacity="0.9"/>
                             <text id="svg-grid4-lbl-anfas-after" x="95" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ПОСЛЕ • АНФАС</text>
                         </g>
-                        <g transform="translate(80, 810)">
+                        <g id="lbl-4g-profil-before" transform="translate(80, 810)">
                             <path d="M 0 0 L 190 0 L 190 25 Q 190 35 175 35 L 0 35 Z" fill="#6E7A68" opacity="0.9"/>
                             <text id="svg-grid4-lbl-profil-before" x="95" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ДО • ПРОФИЛЬ</text>
                         </g>
-                        <g transform="translate(560, 810)">
+                        <g id="lbl-4-after" transform="translate(560, 810)">
                             <path d="M 0 0 L 210 0 L 210 25 Q 210 35 195 35 L 0 35 Z" fill="#C5A880" opacity="0.9"/>
                             <text id="svg-grid4-lbl-profil-after" x="105" y="22" font-family="'Montserrat', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ПОСЛЕ • ПРОФИЛЬ</text>
                         </g>
                     </g>
 
-                    <!-- Bottom Text Information Card -->
-                    <g id="text-card-group" transform="translate(540, 1420)" text-anchor="middle">
-                        <text id="svg-name-title" x="0" y="0" font-family="'Cormorant Garamond', Georgia, serif" font-weight="300" font-size="44" fill="#2C3528" letter-spacing="1">Результат: Кристина</text>
-                        <text id="svg-age-subtitle" x="0" y="38" font-family="'Montserrat', sans-serif" font-weight="600" font-size="14" fill="#C5A880" letter-spacing="3">24 ГОДА, 14 ДНЕЙ ПРАКТИКИ</text>
-                        <line x1="-120" y1="58" x2="120" y2="58" stroke="#EADCC9" stroke-width="1"/>
-
-                        <!-- Custom Results Bullet Points -->
-                        <g transform="translate(0, 95)" font-family="'Montserrat', sans-serif" font-weight="400" font-size="16" fill="#6E7A68" letter-spacing="1">
-                            <text id="svg-res1" x="0" y="0">• Четкий овал и углы челюсти</text>
-                            <text id="svg-res2" x="0" y="28">• Естественный лифтинг скул</text>
-                            <text id="svg-res3" x="0" y="56">• Свежий взгляд без отеков</text>
-                        </g>
-                    </g>
-
                     <!-- Bottom Branding -->
-                    <text id="bottom-branding" x="540" y="1810" font-family="'Montserrat', sans-serif" font-weight="500" font-size="11" fill="#C5A880" letter-spacing="6" text-anchor="middle">MANUAL BEAUTY SYSTEM</text>
+                    <text id="bottom-branding" x="540" y="1840" font-family="'Montserrat', sans-serif" font-weight="500" font-size="11" fill="#C5A880" letter-spacing="6" text-anchor="middle">MANUAL BEAUTY SYSTEM</text>
                 </svg>
 
             </div>
@@ -580,25 +580,25 @@
             }
         }
 
-        // Calculations for origin-based scale
+        // Exact Coordinates and Center Pivot Points based on Canvas & ratios
         function getCenterCoords(target) {
             if (currentFormat === '9-16') {
                 switch(target) {
-                    case 'before': return { cx: 305, cy: 810 };
-                    case 'after': return { cx: 775, cy: 810 };
-                    case 'before-anfas': return { cx: 300, cy: 520 };
-                    case 'after-anfas': return { cx: 780, cy: 520 };
-                    case 'before-profil': return { cx: 300, cy: 1070 };
-                    case 'after-profil': return { cx: 780, cy: 1070 };
+                    case 'before': return { cx: 295, cy: 880 };
+                    case 'after': return { cx: 785, cy: 880 };
+                    case 'before-anfas': return { cx: 340, cy: 800 };
+                    case 'after-anfas': return { cx: 740, cy: 800 };
+                    case 'before-profil': return { cx: 340, cy: 1480 };
+                    case 'after-profil': return { cx: 740, cy: 1480 };
                 }
             } else {
                 switch(target) {
-                    case 'before': return { cx: 305, cy: 590 };
-                    case 'after': return { cx: 775, cy: 590 };
-                    case 'before-anfas': return { cx: 300, cy: 410 };
-                    case 'after-anfas': return { cx: 780, cy: 410 };
-                    case 'before-profil': return { cx: 300, cy: 770 };
-                    case 'after-profil': return { cx: 780, cy: 770 };
+                    case 'before': return { cx: 306, cy: 810 };
+                    case 'after': return { cx: 774, cy: 810 };
+                    case 'before-anfas': return { cx: 400, cy: 605 };
+                    case 'after-anfas': return { cx: 680, cy: 605 };
+                    case 'before-profil': return { cx: 400, cy: 1065 };
+                    case 'after-profil': return { cx: 680, cy: 1065 };
                 }
             }
             return { cx: 540, cy: 960 };
@@ -683,7 +683,7 @@
             document.getElementById('svg-res3').textContent = res3Val;
         }
 
-        // Formatting Coordinates Based on Ratios
+        // Formatting Coordinates and Layout sizes Based on Ratios
         function setFormat(format) {
             currentFormat = format;
             const frame = document.getElementById('preview-frame');
@@ -720,6 +720,21 @@
             const imgBProfil = document.getElementById('img-before-profil');
             const imgAProfil = document.getElementById('img-after-profil');
 
+            const phBAnfas = document.getElementById('ph-before-anfas');
+            const phAAnfas = document.getElementById('ph-after-anfas');
+            const phBProfil = document.getElementById('ph-before-profil');
+            const phAProfil = document.getElementById('ph-after-profil');
+
+            const phTBAnfas = document.getElementById('ph-text-before-anfas');
+            const phTAAnfas = document.getElementById('ph-text-after-anfas');
+            const phTBProfil = document.getElementById('ph-text-before-profil');
+            const phTAProfil = document.getElementById('ph-text-after-profil');
+
+            const lbl4gBAnfas = document.getElementById('lbl-4g-b-anfas');
+            const lbl4gAAnfas = document.getElementById('lbl-4g-anfas-after');
+            const lbl4gBProfil = document.getElementById('lbl-4g-profil-before');
+            const lbl4gAProfil = document.getElementById('lbl-4-after');
+
             if (format === '9-16') {
                 frame.style.maxWidth = '340px';
                 frame.style.aspectRatio = '9/16';
@@ -728,33 +743,58 @@
                 outerBorder.setAttribute('height', '1840');
                 innerBorder.setAttribute('height', '1816');
 
-                rectClipBefore.setAttribute('y', '260'); rectClipBefore.setAttribute('height', '1100');
-                rectClipAfter.setAttribute('y', '260'); rectClipAfter.setAttribute('height', '1100');
-                imgBefore.setAttribute('y', '260'); imgBefore.setAttribute('height', '1100');
-                imgAfter.setAttribute('y', '260'); imgAfter.setAttribute('height', '1100');
-                phBefore.setAttribute('y', '260'); phBefore.setAttribute('height', '1100');
-                phAfter.setAttribute('y', '260'); phAfter.setAttribute('height', '1100');
-                phTextBefore.setAttribute('y', '810');
-                phTextAfter.setAttribute('y', '810');
-                lblBefore.setAttribute('transform', 'translate(80, 260)');
-                lblAfter.setAttribute('transform', 'translate(550, 260)');
+                // Info Card position
+                textCard.setAttribute('transform', 'translate(540, 210)');
 
-                clipBAnfas.setAttribute('y', '260'); clipBAnfas.setAttribute('height', '520');
-                clipAAnfas.setAttribute('y', '260'); clipAAnfas.setAttribute('height', '520');
-                clipBProfil.setAttribute('y', '810'); clipBProfil.setAttribute('height', '520');
-                clipAProfil.setAttribute('y', '810'); clipAProfil.setAttribute('height', '520');
+                // 2-Grid (X1 = 70, X2 = 560, Y = 480, Width = 450, Height = 800)
+                rectClipBefore.setAttribute('x', '70'); rectClipBefore.setAttribute('y', '480'); rectClipBefore.setAttribute('width', '450'); rectClipBefore.setAttribute('height', '800');
+                rectClipAfter.setAttribute('x', '560'); rectClipAfter.setAttribute('y', '480'); rectClipAfter.setAttribute('width', '450'); rectClipAfter.setAttribute('height', '800');
+                
+                imgBefore.setAttribute('x', '70'); imgBefore.setAttribute('y', '480'); imgBefore.setAttribute('width', '450'); imgBefore.setAttribute('height', '800');
+                imgAfter.setAttribute('x', '560'); imgAfter.setAttribute('y', '480'); imgAfter.setAttribute('width', '450'); imgAfter.setAttribute('height', '800');
+                
+                phBefore.setAttribute('x', '70'); phBefore.setAttribute('y', '480'); phBefore.setAttribute('width', '450'); phBefore.setAttribute('height', '800');
+                phAfter.setAttribute('x', '560'); phAfter.setAttribute('y', '480'); phAfter.setAttribute('width', '450'); phAfter.setAttribute('height', '800');
+                
+                phTextBefore.setAttribute('x', '295'); phTextBefore.setAttribute('y', '880');
+                phTextAfter.setAttribute('x', '785'); phTextAfter.setAttribute('y', '880');
+                
+                lblBefore.setAttribute('transform', 'translate(70, 480)');
+                lblAfter.setAttribute('transform', 'translate(560, 480)');
 
-                imgBAnfas.setAttribute('y', '260'); imgBAnfas.setAttribute('height', '520');
-                imgAAnfas.setAttribute('y', '260'); imgAAnfas.setAttribute('height', '520');
-                imgBProfil.setAttribute('y', '810'); imgBProfil.setAttribute('height', '520');
-                imgAProfil.setAttribute('y', '810'); imgAProfil.setAttribute('height', '520');
+                // 4-Grid (X1 = 160, X2 = 560, Y1 = 480, Y2 = 1160, Width = 360, Height = 640)
+                clipBAnfas.setAttribute('x', '160'); clipBAnfas.setAttribute('y', '480'); clipBAnfas.setAttribute('width', '360'); clipBAnfas.setAttribute('height', '640');
+                clipAAnfas.setAttribute('x', '560'); clipAAnfas.setAttribute('y', '480'); clipAAnfas.setAttribute('width', '360'); clipAAnfas.setAttribute('height', '640');
+                clipBProfil.setAttribute('x', '160'); clipBProfil.setAttribute('y', '1160'); clipBProfil.setAttribute('width', '360'); clipBProfil.setAttribute('height', '640');
+                clipAProfil.setAttribute('x', '560'); clipAProfil.setAttribute('y', '1160'); clipAProfil.setAttribute('width', '360'); clipAProfil.setAttribute('height', '640');
 
-                textCard.setAttribute('transform', 'translate(540, 1420)');
+                imgBAnfas.setAttribute('x', '160'); imgBAnfas.setAttribute('y', '480'); imgBAnfas.setAttribute('width', '360'); imgBAnfas.setAttribute('height', '640');
+                imgAAnfas.setAttribute('x', '560'); imgAAnfas.setAttribute('y', '480'); imgAAnfas.setAttribute('width', '360'); imgAAnfas.setAttribute('height', '640');
+                imgBProfil.setAttribute('x', '160'); imgBProfil.setAttribute('y', '1160'); imgBProfil.setAttribute('width', '360'); imgBProfil.setAttribute('height', '640');
+                imgAProfil.setAttribute('x', '560'); imgAProfil.setAttribute('y', '1160'); imgAProfil.setAttribute('width', '360'); imgAProfil.setAttribute('height', '640');
+
+                phBAnfas.setAttribute('x', '160'); phBAnfas.setAttribute('y', '480'); phBAnfas.setAttribute('width', '360'); phBAnfas.setAttribute('height', '640');
+                phAAnfas.setAttribute('x', '560'); phAAnfas.setAttribute('y', '480'); phAAnfas.setAttribute('width', '360'); phAAnfas.setAttribute('height', '640');
+                phBProfil.setAttribute('x', '160'); phBProfil.setAttribute('y', '1160'); phBProfil.setAttribute('width', '360'); phBProfil.setAttribute('height', '640');
+                phAProfil.setAttribute('x', '560'); phAProfil.setAttribute('y', '1160'); phAProfil.setAttribute('width', '360'); phAProfil.setAttribute('height', '640');
+
+                phTBAnfas.setAttribute('x', '340'); phTBAnfas.setAttribute('y', '800');
+                phTAAnfas.setAttribute('x', '740'); phTAAnfas.setAttribute('y', '800');
+                phTBProfil.setAttribute('x', '340'); phTBProfil.setAttribute('y', '1480');
+                phTAProfil.setAttribute('x', '740'); phTAProfil.setAttribute('y', '1480');
+
+                lbl4gBAnfas.setAttribute('transform', 'translate(160, 480)');
+                lbl4gAAnfas.setAttribute('transform', 'translate(560, 480)');
+                lbl4gBProfil.setAttribute('transform', 'translate(160, 1160)');
+                lbl4gAProfil.setAttribute('transform', 'translate(560, 1160)');
+
+                bottomBranding.setAttribute('y', '1840');
                 bottomBranding.style.display = 'block';
 
                 btn916.className = "px-4 py-2 rounded-full bg-white text-olive-dark shadow-sm transition-all";
                 btn45.className = "px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all";
             } else {
+                // Post Format 4:5 (1080x1350)
                 frame.style.maxWidth = '380px';
                 frame.style.aspectRatio = '4/5';
                 svg.setAttribute('viewBox', '0 0 1080 1350');
@@ -762,35 +802,60 @@
                 outerBorder.setAttribute('height', '1270');
                 innerBorder.setAttribute('height', '1246');
 
-                rectClipBefore.setAttribute('y', '230'); rectClipBefore.setAttribute('height', '720');
-                rectClipAfter.setAttribute('y', '230'); rectClipAfter.setAttribute('height', '720');
-                imgBefore.setAttribute('y', '230'); imgBefore.setAttribute('height', '720');
-                imgAfter.setAttribute('y', '230'); imgAfter.setAttribute('height', '720');
-                phBefore.setAttribute('y', '230'); phBefore.setAttribute('height', '720');
-                phAfter.setAttribute('y', '230'); phAfter.setAttribute('height', '720');
-                phTextBefore.setAttribute('y', '590');
-                phTextAfter.setAttribute('y', '590');
-                lblBefore.setAttribute('transform', 'translate(80, 230)');
-                lblAfter.setAttribute('transform', 'translate(550, 230)');
+                // Info Card position (Slightly more compact spacing)
+                textCard.setAttribute('transform', 'translate(540, 200)');
 
-                clipBAnfas.setAttribute('y', '230'); clipBAnfas.setAttribute('height', '360');
-                clipAAnfas.setAttribute('y', '230'); clipAAnfas.setAttribute('height', '360');
-                clipBProfil.setAttribute('y', '610'); clipBProfil.setAttribute('height', '360');
-                clipAProfil.setAttribute('y', '610'); clipAProfil.setAttribute('height', '360');
+                // 2-Grid (X1 = 92, X2 = 560, Y = 430, Width = 428, Height = 760)
+                rectClipBefore.setAttribute('x', '92'); rectClipBefore.setAttribute('y', '430'); rectClipBefore.setAttribute('width', '428'); rectClipBefore.setAttribute('height', '760');
+                rectClipAfter.setAttribute('x', '560'); rectClipAfter.setAttribute('y', '430'); rectClipAfter.setAttribute('width', '428'); rectClipAfter.setAttribute('height', '760');
+                
+                imgBefore.setAttribute('x', '92'); imgBefore.setAttribute('y', '430'); imgBefore.setAttribute('width', '428'); imgBefore.setAttribute('height', '760');
+                imgAfter.setAttribute('x', '560'); imgAfter.setAttribute('y', '430'); imgAfter.setAttribute('width', '428'); imgAfter.setAttribute('height', '760');
+                
+                phBefore.setAttribute('x', '92'); phBefore.setAttribute('y', '430'); phBefore.setAttribute('width', '428'); phBefore.setAttribute('height', '760');
+                phAfter.setAttribute('x', '560'); phAfter.setAttribute('y', '430'); phAfter.setAttribute('width', '428'); phAfter.setAttribute('height', '760');
+                
+                phTextBefore.setAttribute('x', '306'); phTextBefore.setAttribute('y', '810');
+                phTextAfter.setAttribute('x', '774'); phTextAfter.setAttribute('y', '810');
+                
+                lblBefore.setAttribute('transform', 'translate(92, 430)');
+                lblAfter.setAttribute('transform', 'translate(560, 430)');
 
-                imgBAnfas.setAttribute('y', '230'); imgBAnfas.setAttribute('height', '360');
-                imgAAnfas.setAttribute('y', '230'); imgAAnfas.setAttribute('height', '360');
-                imgBProfil.setAttribute('y', '610'); imgBProfil.setAttribute('height', '360');
-                imgAProfil.setAttribute('y', '610'); imgAProfil.setAttribute('height', '360');
+                // 4-Grid (X1 = 279, X2 = 559, Y1 = 430, Y2 = 890, Width = 242, Height = 430)
+                clipBAnfas.setAttribute('x', '279'); clipBAnfas.setAttribute('y', '430'); clipBAnfas.setAttribute('width', '242'); clipBAnfas.setAttribute('height', '430');
+                clipAAnfas.setAttribute('x', '559'); clipAAnfas.setAttribute('y', '430'); clipAAnfas.setAttribute('width', '242'); clipAAnfas.setAttribute('height', '430');
+                clipBProfil.setAttribute('x', '279'); clipBProfil.setAttribute('y', '890'); clipBProfil.setAttribute('width', '242'); clipBProfil.setAttribute('height', '430');
+                clipAProfil.setAttribute('x', '559'); clipAProfil.setAttribute('y', '890'); clipAProfil.setAttribute('width', '242'); clipAProfil.setAttribute('height', '430');
 
-                textCard.setAttribute('transform', 'translate(540, 1000)');
+                imgBAnfas.setAttribute('x', '279'); imgBAnfas.setAttribute('y', '430'); imgBAnfas.setAttribute('width', '242'); imgBAnfas.setAttribute('height', '430');
+                imgAAnfas.setAttribute('x', '559'); imgAAnfas.setAttribute('y', '430'); imgAAnfas.setAttribute('width', '242'); imgAAnfas.setAttribute('height', '430');
+                imgBProfil.setAttribute('x', '279'); imgBProfil.setAttribute('y', '890'); imgBProfil.setAttribute('width', '242'); imgBProfil.setAttribute('height', '430');
+                imgAProfil.setAttribute('x', '559'); imgAProfil.setAttribute('y', '890'); imgAProfil.setAttribute('width', '242'); imgAProfil.setAttribute('height', '430');
+
+                phBAnfas.setAttribute('x', '279'); phBAnfas.setAttribute('y', '430'); phBAnfas.setAttribute('width', '242'); phBAnfas.setAttribute('height', '430');
+                phAAnfas.setAttribute('x', '559'); phAAnfas.setAttribute('y', '430'); phAAnfas.setAttribute('width', '242'); phAAnfas.setAttribute('height', '430');
+                phBProfil.setAttribute('x', '279'); phBProfil.setAttribute('y', '890'); phBProfil.setAttribute('width', '242'); phBProfil.setAttribute('height', '430');
+                phAProfil.setAttribute('x', '559'); phAProfil.setAttribute('y', '890'); phAProfil.setAttribute('width', '242'); phAProfil.setAttribute('height', '430');
+
+                phTBAnfas.setAttribute('x', '400'); phTBAnfas.setAttribute('y', '645');
+                phTAAnfas.setAttribute('x', '680'); phTAAnfas.setAttribute('y', '645');
+                phTBProfil.setAttribute('x', '400'); phTBProfil.setAttribute('y', '1105');
+                phTAProfil.setAttribute('x', '680'); phTAProfil.setAttribute('y', '1105');
+
+                lbl4gBAnfas.setAttribute('transform', 'translate(279, 430)');
+                lbl4gAAnfas.setAttribute('transform', 'translate(559, 430)');
+                lbl4gBProfil.setAttribute('transform', 'translate(279, 890)');
+                lbl4gAProfil.setAttribute('transform', 'translate(559, 890)');
+
                 bottomBranding.style.display = 'none';
 
                 btn45.className = "px-4 py-2 rounded-full bg-white text-olive-dark shadow-sm transition-all";
                 btn916.className = "px-4 py-2 rounded-full text-olive hover:text-olive-dark transition-all";
             }
 
+            // Sync and apply transformations
             Object.keys(transforms).forEach(target => applyTransform(target));
+            updateLabels();
         }
 
         // High-Res Canvas Export
@@ -803,7 +868,7 @@
             const height = currentFormat === '9-16' ? 1920 : 1350;
 
             const canvas = document.createElement('canvas');
-            const scale = 2.0;
+            const scale = 2.0; // High-res export
             canvas.width = width * scale;
             canvas.height = height * scale;
             const ctx = canvas.getContext('2d');
@@ -845,3 +910,12 @@
     </script>
 </body>
 </html>
+
+
+### 💫 Как теперь работает обновленный конструктор:
+1. **Строгая пропорция 9:16:** В независимости от того, какой формат вы экспортируете (Stories или пост), ваши маски для кадрирования обрезают и выравнивают загруженные фотографии по чистейшей пропорции **9:16**.
+2. **Имя и Данные Наверху:** Имя ученицы («Результат: Кристина»), возраст, срок прохождения курса и три ключевых бьюти-результата теперь элегантно размещены в верхней части постера. Это делает постер идеальным решением для Stories — данные сразу считываются зрителем, а под ними виден WOW-эффект.
+
+Все изменения успешно применились и сохранены на панели справа в файле `results_collage_generator.html`. 
+
+Какую следующую деталь или страницу мы доработаем?
